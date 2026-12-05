@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLORA SCENT | Find Your Signature Scent</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf7f2;
+    color: #382c25;
+    line-height: 1.7;
+}
+
+header {
+    background: #fff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000012;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #856344;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #514239;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #b58a55;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #241a14dd, #241a1455),
+    url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600') center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #b58a55;
+    color: white;
+    text-decoration: none;
+    padding: 12px 27px;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background: #856344;
+}
+
+section {
+    padding: 75px 8%;
+    scroll-margin-top: 90px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #72533e;
+}
+
+.section-title p {
+    color: #88786c;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.products, .gallery, .articles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0000000c;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #72533e;
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #a77a45;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.contact {
+    text-align: center;
+    background: #eee5d9;
+}
+
+.contact p {
+    margin: 10px;
+}
+
+.article-content {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #0000000c;
+}
+
+.article-content h3 {
+    color: #72533e;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+.article-content img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.article-content p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+.article-meta {
+    color: #a17c57;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+footer {
+    background: #382c25;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+@media(max-width: 768px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 70px 7%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .products, .gallery, .articles {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ÉLORA SCENT</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#articles">Articles</a>
+        <a href="#contact">Contact Us</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find Your Signature Scent</h1>
+        <p>
+            Temukan aroma yang menggambarkan kepribadianmu.
+            ÉLORA SCENT menghadirkan pilihan parfum dengan
+            aroma elegan untuk menemani setiap momen.
+        </p>
+        <a href="#products" class="btn">Explore Our Products</a>
+    </div>
+</div>
+
+<!-- ABOUT US -->
+<section id="about">
+    <div class="section-title">
+        <h2>About ÉLORA SCENT</h2>
+        <p>Every scent tells a story.</p>
+    </div>
+
+    <div class="about">
+        <p>
+            ÉLORA SCENT merupakan usaha mikro, kecil, dan menengah
+            (UMKM) yang bergerak di bidang penjualan parfum.
+            Kami hadir untuk memberikan pilihan wewangian yang
+            dapat digunakan oleh berbagai kalangan dengan harga
+            yang terjangkau.
+        </p>
+        <br>
+        <p>
+            Kami percaya bahwa parfum bukan hanya sekadar
+            wewangian, tetapi juga bagian dari cara seseorang
+            mengekspresikan diri. Setiap aroma memiliki karakter
+            tersendiri yang dapat memberikan kesan berbeda.
+        </p>
+        <br>
+        <p>
+            Melalui berbagai pilihan aroma seperti floral, fresh,
+            sweet, dan woody, ÉLORA SCENT ingin membantu pelanggan
+            menemukan aroma yang sesuai dengan karakter dan
+            aktivitas sehari-hari.
+        </p>
+        <a href="#products" class="btn">Learn More</a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+    <div class="section-title">
+        <h2>Our Products</h2>
+        <p>Discover your favorite fragrance.</p>
+    </div>
+
+    <div class="products">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600" alt="Élora Bloom">
+            <div class="card-content">
+                <h3>Élora Bloom</h3>
+                <p>Aroma floral yang lembut dan feminin, cocok untuk menemani aktivitas sehari-hari.</p>
+                <p class="price">Rp75.000</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Élora Velvet">
+            <div class="card-content">
+                <h3>Élora Velvet</h3>
+                <p>Aroma manis dan hangat yang memberikan kesan elegan dan berkelas.</p>
+                <p class="price">Rp85.000</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600" alt="Élora Breeze">
+            <div class="card-content">
+                <h3>Élora Breeze</h3>
+                <p>Aroma fresh yang ringan dan menyegarkan untuk digunakan setiap hari.</p>
+                <p class="price">Rp70.000</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="section-title">
+        <h2>Our Gallery</h2>
+        <p>A closer look at the world of ÉLORA SCENT.</p>
+    </div>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600" alt="Koleksi parfum">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Botol parfum">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600" alt="Parfum elegan">
+        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600" alt="Produk parfum">
+        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600" alt="Wewangian">
+        <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600" alt="Koleksi wewangian">
+    </div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles">
+    <div class="section-title">
+        <h2>Our Articles</h2>
+        <p>Get to know more about the world of fragrance.</p>
+    </div>
+
+    <div class="article-content">
+        <h3>1. Mengenal Jenis Aroma Parfum dan Karakteristiknya</h3>
+        <div class="article-meta">Kategori: Edukasi Parfum | 5 Desember 2026</div>
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900" alt="Jenis aroma parfum">
+        <p>
+            Parfum memiliki berbagai jenis aroma yang dapat memberikan
+            kesan berbeda bagi setiap penggunanya. Memilih parfum
+            bukan hanya tentang menyukai wanginya, tetapi juga
+            menyesuaikannya dengan karakter, aktivitas, dan suasana
+            yang ingin ditampilkan. Salah satu jenis aroma yang cukup
+            dikenal adalah floral. Aroma floral biasanya terinspirasi
+            dari bunga seperti mawar, melati, dan lavender. Jenis aroma
+            ini sering memberikan kesan lembut, segar, dan feminin.
+        </p>
+        <p>
+            Selain floral, terdapat aroma fruity yang memiliki
+            karakter manis dan segar seperti buah apel, jeruk, dan
+            berry. Aroma ini cocok bagi orang yang menyukai kesan
+            ceria dan energik. Ada juga aroma fresh yang memberikan
+            sensasi bersih dan ringan sehingga nyaman digunakan
+            untuk kegiatan sehari-hari.
+        </p>
+        <p>
+            Jenis aroma lainnya adalah woody. Aroma ini memiliki
+            karakter hangat dan kuat yang biasanya berasal dari
+            bahan seperti kayu cendana dan cedarwood. Aroma woody
+            sering memberikan kesan dewasa dan elegan. Sementara
+            itu, aroma gourmand memiliki karakter manis yang
+            mengingatkan pada vanila, cokelat, atau karamel.
+        </p>
+        <p>
+            Setiap jenis aroma memiliki keunikan tersendiri.
+            Oleh karena itu, sebelum membeli parfum, sebaiknya
+            kenali terlebih dahulu karakter aroma yang disukai.
+            Dengan memahami berbagai jenis aroma tersebut,
+            pelanggan dapat menemukan parfum yang sesuai dengan
+            kepribadian dan kebutuhan masing-masing.
+        </p>
+    </div>
+
+    <div class="article-content">
+        <h3>2. Tips Memilih Parfum untuk Aktivitas Sehari-hari</h3>
+        <div class="article-meta">Kategori: Tips dan Trik | 5 Desember 2026</div>
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=900" alt="Tips memilih parfum">
+        <p>
+            Menggunakan parfum dapat menjadi salah satu cara untuk
+            meningkatkan rasa percaya diri saat menjalani aktivitas.
+            Namun, memilih parfum untuk digunakan setiap hari
+            membutuhkan beberapa pertimbangan agar wanginya tetap
+            nyaman bagi diri sendiri maupun orang di sekitar.
+        </p>
+        <p>
+            Hal pertama yang perlu diperhatikan adalah jenis aroma.
+            Untuk kegiatan sehari-hari seperti kuliah, bekerja,
+            atau beraktivitas di luar rumah, aroma fresh dan floral
+            dapat menjadi pilihan karena cenderung terasa ringan.
+            Aroma yang terlalu kuat mungkin kurang nyaman apabila
+            digunakan di ruangan tertutup atau tempat yang ramai.
+        </p>
+        <p>
+            Selanjutnya, sesuaikan parfum dengan kebutuhan dan
+            kondisi aktivitas. Jika banyak menghabiskan waktu
+            di luar ruangan, pilih aroma yang terasa menyegarkan.
+            Sementara untuk kegiatan santai, aroma manis atau
+            hangat dapat menjadi pilihan sesuai selera masing-masing.
+        </p>
+        <p>
+            Cara penggunaan parfum juga perlu diperhatikan.
+            Parfum umumnya dapat disemprotkan pada area seperti
+            pergelangan tangan dan leher. Hindari menggunakan
+            parfum secara berlebihan karena aroma yang terlalu
+            menyengat dapat mengganggu kenyamanan.
+        </p>
+        <p>
+            Terakhir, jangan hanya memilih parfum berdasarkan
+            tren atau rekomendasi orang lain. Cobalah aroma
+            tersebut terlebih dahulu jika memungkinkan.
+            Setiap orang memiliki preferensi yang berbeda,
+            sehingga parfum yang cocok untuk seseorang belum
+            tentu memberikan kesan yang sama bagi orang lain.
+            Dengan mempertimbangkan beberapa hal tersebut,
+            memilih parfum untuk aktivitas sehari-hari akan
+            menjadi lebih mudah dan menyenangkan.
+        </p>
+    </div>
+
+    <div class="article-content">
+        <h3>3. Mengapa Parfum Menjadi Bagian dari Gaya Hidup?</h3>
+        <div class="article-meta">Kategori: Lifestyle | 5 Desember 2026</div>
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900" alt="Parfum sebagai gaya hidup">
+        <p>
+            Parfum telah menjadi salah satu produk yang banyak
+            digunakan dalam kehidupan sehari-hari. Bagi sebagian
+            orang, parfum bukan hanya digunakan untuk memberikan
+            aroma yang harum, tetapi juga menjadi bagian dari
+            kebiasaan dalam merawat diri dan menjaga penampilan.
+        </p>
+        <p>
+            Aroma tertentu dapat membantu seseorang membangun
+            kesan ketika bertemu dengan orang lain. Misalnya,
+            aroma fresh dapat memberikan kesan bersih dan
+            menyegarkan, sedangkan aroma woody atau warm dapat
+            memberikan kesan lebih dewasa dan elegan. Hal ini
+            membuat parfum sering dipilih berdasarkan suasana
+            maupun karakter yang ingin ditampilkan.
+        </p>
+        <p>
+            Selain itu, perkembangan tren kecantikan dan gaya
+            hidup membuat pilihan parfum semakin beragam.
+            Konsumen kini dapat menemukan berbagai jenis
+            wewangian dengan karakter, ukuran, dan harga
+            yang berbeda. Kondisi ini juga membuka peluang
+            bagi pelaku UMKM untuk menghadirkan produk parfum
+            yang sesuai dengan kebutuhan pasar.
+        </p>
+        <p>
+            Dalam memilih parfum, seseorang tidak harus selalu
+            mengikuti merek yang sedang populer. Hal yang lebih
+            penting adalah menemukan aroma yang disukai dan
+            nyaman digunakan. Harga, kualitas produk, serta
+            kesesuaian aroma dengan kebutuhan juga menjadi
+            pertimbangan sebelum melakukan pembelian.
+        </p>
+        <p>
+            Pada akhirnya, parfum dapat menjadi salah satu
+            bentuk ekspresi diri yang sederhana. Setiap orang
+            memiliki pilihan aroma yang berbeda, dan pilihan
+            tersebut dapat mencerminkan selera serta
+            kepribadiannya. Itulah sebabnya parfum tetap
+            menjadi produk yang diminati oleh berbagai
+            kalangan dan menjadi bagian dari gaya hidup modern.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you!</p>
+    </div>
+
+    <p><b>Brand:</b> ÉLORA SCENT</p>
+    <p><b>Email:</b> elorascent@gmail.com</p>
+    <p><b>Instagram:</b> @elora.scent</p>
+    <p><b>WhatsApp:</b> 085972979974</p>
+    <p>Untuk informasi produk dan pemesanan, silakan hubungi kami melalui kontak di atas.</p>
+</section>
+
+<footer>
+    <p>© 2026 ÉLORA SCENT. All Rights Reserved.</p>
+    <p>Find Your Signature Scent.</p>
+</footer>
+
+</body>
+</html>
